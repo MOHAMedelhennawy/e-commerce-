@@ -34,11 +34,12 @@ export default class Product extends Auditable {
     }
 
     isAvailable(amount: number = 1): boolean {
-        return this.stock.isAvialable(amount)
+        return this.stock.hasEnough(amount);
     }
 
-    decreaseStock(amount: number) {
+    decreaseStock(amount: number): void {
         this.stock = this.stock.decrease(amount);
+        this.touch();
     }
 
     // Factories

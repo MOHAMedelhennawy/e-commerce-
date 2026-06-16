@@ -82,8 +82,9 @@ export default class Cart extends Auditable {
         return this.items.size;
     }
 
-    clear() {
+    clear(): void {
         this.items.clear();
+        this.touch();
     }
     
     isEmpty(): boolean {
