@@ -1,4 +1,4 @@
-import { ValidationError } from "../../domain/errors/domain.errors";
+import { InsufficientStockError, ValidationError } from "../../domain/errors/domain.errors";
 import ERROR from "../../domain/errors/error.messages";
 import { PRODUCT_LIMITS } from "../..//domain/constants/domain.constants";
 

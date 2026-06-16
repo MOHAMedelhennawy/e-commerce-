@@ -1,6 +1,7 @@
 import ID from "../../../../shared/domain/value-object/Id-object";
 import Cart from "../../domain/entities/cart";
 import ERROR from "../../../../shared/domain/errors/error.messages";
+import { NotFoundError } from "../../../../shared/domain/errors/domain.errors";
 import type ICartRepository from "../../domain/repository/cart.repository.interface"
 import type IApplicationMapper from "../../../../shared/application/interfaces/application.mapper.interface";
 import type CartItemInputDTO from "../dtos/cart.item.input.dto";
@@ -16,6 +17,8 @@ export default class DeleteItemUseCase {
     async execute(dto: CartItemInputDTO): Promise<CartItemResponseDTO> {
         const productId = ID.create(dto.product_id);
         const userId = ID.create(dto.user_id);
+
+        const existingCart = await this.cartRepository.getCartWithItems(userId);
 
         if (!existingCart) throw new NotFoundError(ERROR.CART.NOT_FOUND)
 
