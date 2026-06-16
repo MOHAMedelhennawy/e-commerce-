@@ -10,7 +10,35 @@ export default class Stock {
     }
 
     isAvialable() {
-        return this.amount >= 1;
+        return this.hasEnough(1);
+    }
+
+    hasEnough(amount: number): boolean {
+        if (amount < 0) {
+            throw new ValidationError(ERROR.PRODUCT.AMOUNT.INVALID);
+        }
+
+        if (amount === 0) {
+            return true;
+        }
+
+        return this.amount >= amount;
+    }
+
+    decrease(amount: number): Stock {
+        if (amount < 0) {
+            throw new ValidationError(ERROR.PRODUCT.AMOUNT.INVALID);
+        }
+
+        if (amount === 0) {
+            return this;
+        }
+
+        if (this.amount < amount) {
+            throw new InsufficientStockError(ERROR.PRODUCT.OUT_OF_STOCK);
+        }
+
+        return new Stock(this.amount - amount);
     }
 
     static create(amount: number): Stock {

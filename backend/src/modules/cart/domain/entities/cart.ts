@@ -50,10 +50,8 @@ export default class Cart extends Auditable {
         }
 
         if (item.getQuantity() === 1) {
-            console.log("Item is deleted");
             this.items.delete(key);
         } else {
-            console.log("Item is decreased");
             item.decreaseQuantity();
             console.log(item)
         }
@@ -83,6 +81,15 @@ export default class Cart extends Auditable {
 
     count(): number {
         return this.items.size;
+    }
+
+    clear(): void {
+        this.items.clear();
+        this.touch();
+    }
+    
+    isEmpty(): boolean {
+        return this.items.size === 0;
     }
 
     static create(user_id: string): Cart {

@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:integration": "NODE_OPTIONS=--experimental-vm-modules jest --config jest.integration.config.ts",
     "seed:products": "tsx prisma/seed-products.ts"
   },
   "keywords": [],

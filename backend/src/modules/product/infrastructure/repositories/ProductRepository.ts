@@ -1,9 +1,9 @@
+import ID from "../../../../shared/domain/value-object/Id-object";
 import Product from "../../domain/entities/product";
+import { Prisma, PrismaClient } from "../../../../../generated/prisma/client";
 import type ProductRow from "../types/productRow"
 import type IPersistencMapper from "../../../../shared/infrastructure/interfaces/persistenc.mapper.interface";
 import type IProductRepository from "../../domain/repositories/product-repository-interface";
-import { Prisma, PrismaClient } from "../../../../../generated/prisma/client";
-import ID from "../../../../shared/domain/value-object/Id-object";
 
 type ProductDelegate = PrismaClient["product"]
 
@@ -19,6 +19,7 @@ class ProductRepository implements IProductRepository<Prisma.TransactionClient> 
     findManyByIds(ids: ID[]): Promise<Product[]> {
         throw new Error("Method not implemented.");
     }
+
     saveMany(products: Product[], tx?: Prisma.TransactionClient): Promise<void> {
         throw new Error("Method not implemented.");
     }

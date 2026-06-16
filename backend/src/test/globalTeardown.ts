@@ -1,4 +1,4 @@
 export default async function globalTeardown() {
-  // Prisma client connections are released on process exit.
-  // The test DB container is ephemeral and gets destroyed on teardown.
+  // Prisma disconnect runs in setup.ts afterAll (globalTeardown runs in a CJS
+  // context that cannot import the ESM Prisma client).
 }
