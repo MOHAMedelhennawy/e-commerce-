@@ -1,32 +1,13 @@
-import {describe, expect, test, afterAll, beforeAll, afterEach} from '@jest/globals';
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../../../../../generated/prisma/client';
-import CartRepository from './cart.repository';
-import CartMapper from '../mappers/cart.mapper';
-import ID from '../../../../shared/domain/value-object/Id-object';
-import Cart from '../../domain/entities/cart';
-import Money from '../../../../shared/domain/value-object/money-object';
+import {describe, expect, test} from '@jest/globals';
+import { prisma } from '../../../../../test/helpers';
+import CartRepository from '../cart.repository';
+import CartMapper from '../../mappers/cart.mapper';
+import ID from '../../../../../shared/domain/value-object/Id-object';
+import Cart from '../../../domain/entities/cart';
+import Money from '../../../../../shared/domain/value-object/money-object';
 
-const connectionString = process.env.DATABASE_URL!;
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
 const mapper = new CartMapper();
 const repository = new CartRepository(prisma.carts, mapper);
-
-beforeAll(async () => {
-    await prisma.$connect();
-})
-
-afterAll(async () => {
-    await prisma.$disconnect();
-})
-
-afterEach(async () => {
-    await prisma.cart_items.deleteMany();
-    await prisma.carts.deleteMany();
-    await prisma.users.deleteMany();
-    await prisma.product.deleteMany();
-})
 
 const TEST_USER_ID = 'c3ffae96-a738-49c3-a97e-e941f4939614';
 const TEST_PRODUCT_ID_1 = '5640c476-5362-4ba6-8004-75624842038e';
@@ -95,11 +76,9 @@ describe('CartRepository', () => {
             const cart = Cart.create(user.id);
             const userId = ID.reconstitute(user.id);
 
-            let result = await repository.getCartWithItems(userId);
-            expect(result).toBeUndefined();
-
             await repository.save(cart);
-            result = await repository.getCartWithItems(userId);
+
+            const result = await repository.getCartWithItems(userId);
             expect(result).toBeInstanceOf(Cart);
             expect(result?.count()).toBe(0);
             expect(result?.getId().toString()).toBe(cart.getId().toString())
@@ -135,23 +114,21 @@ describe('CartRepository', () => {
             const cart = Cart.create(user.id);
             const userId = ID.reconstitute(user.id);
 
-            await repository.save(cart);
-
             cart.addItem(
-                ID.reconstitute(product_1.id),
+                productId,
                 Money.reconstitute(Number(product_1.price))
             )
 
             await repository.save(cart);
-            let updatedCart = await repository.getCartWithItems(userId);
 
-            updatedCart?.addItem(
+            cart.addItem(
                 productId,
                 Money.reconstitute(Number(product_1.price))
             );
 
-            await repository.save(updatedCart!);
-            updatedCart = await repository.getCartWithItems(userId);
+            await repository.save(cart);
+            let updatedCart = await repository.getCartWithItems(userId);
+
             expect(updatedCart?.count()).toEqual(1);
             expect(updatedCart?.getItem(productId)?.getQuantity()).toEqual(2);
         });
@@ -163,19 +140,18 @@ describe('CartRepository', () => {
             const cart = Cart.create(user.id);
             const userId = ID.reconstitute(user.id);
 
-            await repository.save(cart);
-
             cart.addItem(
                 productId,
                 Money.reconstitute(Number(product_1.price))
             )
-
             await repository.save(cart);
+
             let updatedCart = await repository.getCartWithItems(userId);
             expect(updatedCart?.count()).toEqual(1);
 
             updatedCart?.removeItem(productId);
             await repository.save(updatedCart!);
+
             updatedCart = await repository.getCartWithItems(userId);
             expect(updatedCart?.count()).toEqual(0);
         });

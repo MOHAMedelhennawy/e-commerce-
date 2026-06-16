@@ -20,6 +20,9 @@ const ERROR = {
         STOCK: {
             INVALID: "Product stock cannot be a negative value."
         },
+        AMOUNT: {
+            INVALID: "amount cannot be negative",
+        },
         OUT_OF_STOCK: "Product out of stock"
     },
     USER: {

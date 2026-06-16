@@ -10,6 +10,10 @@ export default class Stock {
     }
 
     isAvialable(amount: number): boolean {
+        if (amount < 0) {
+            throw new ValidationError(ERROR.PRODUCT.AMOUNT.INVALID);
+        }
+
         return this.amount >= amount;
     }
 

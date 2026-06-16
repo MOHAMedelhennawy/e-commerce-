@@ -50,10 +50,8 @@ export default class Cart extends Auditable {
         }
 
         if (item.getQuantity() === 1) {
-            console.log("Item is deleted");
             this.items.delete(key);
         } else {
-            console.log("Item is decreased");
             item.decreaseQuantity();
         }
 

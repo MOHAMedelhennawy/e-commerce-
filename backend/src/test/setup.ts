@@ -1,6 +1,10 @@
-import { beforeEach } from "@jest/globals";
-import { cleanDatabase } from "./helpers";
+import { afterAll, beforeEach } from "@jest/globals";
+import { cleanDatabase, prisma } from "./helpers";
 
 beforeEach(async () => {
   await cleanDatabase();
+});
+
+afterAll(async () => {
+  await prisma.$disconnect();
 });

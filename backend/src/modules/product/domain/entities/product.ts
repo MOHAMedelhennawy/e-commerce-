@@ -26,10 +26,10 @@ export default class Product extends Auditable {
     setPrice(price: number) { this.price = Money.create(price) };
     setStock(stock: number) { this.stock = Stock.create(stock) };
 
-    updateProduct(title?: Title, price?: Money, stock?: Stock) {
-        if (title !== undefined) this.title = title;
-        if (price !== undefined) this.price = price;
-        if (stock !== undefined) this.stock = stock;
+    updateProduct(data: {title?: string, price?: number, stock?: number}) {
+        if (data.title !== undefined) this.title = Title.create(data.title);
+        if (data.price !== undefined) this.price = Money.create(data.price);
+        if (data.stock !== undefined) this.stock = Stock.create(data.stock);
         this.touch();
     }
 

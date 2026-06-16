@@ -35,12 +35,11 @@ export default class CartRepository implements ICartRepository<Prisma.Transactio
                 return;
             }
 
-            const { removedItemIds, itemsToUpdate, itemsToAdd } = 
-                this.computeChanges(existingCart, updatedCart);
+            const changes = this.computeChanges(existingCart, updatedCart);
 
-            await this.deleteCartItems(client, removedItemIds);
-            await this.updateCartItems(client, itemsToUpdate);
-            await this.addCartItem(client, existingCart.getId(), itemsToAdd);
+            await this.deleteCartItems(client, changes.removedItemIds);
+            await this.updateCartItems(client, changes.itemsToUpdate);
+            await this.addCartItem(client, existingCart.getId(), changes.itemsToAdd);
         };
 
         if (tx) {
@@ -124,7 +123,6 @@ export default class CartRepository implements ICartRepository<Prisma.Transactio
         }
     }
 
-
     private mergeItemIds(existingCart: Cart, updatedCart: Cart): Set<string> {
         return new Set([...existingCart.getItems().keys(), ...updatedCart.getItems().keys()])
     }
@@ -135,9 +133,8 @@ export default class CartRepository implements ICartRepository<Prisma.Transactio
         itemsToUpdate: CartItemRow[];
     } {
         const ids = this.mergeItemIds(existingCart, updatedCart);
-        const removedItemIds: string[] = []
-        const itemsToUpdate: CartItemRow[] = [];
-        const itemsToAdd: CartItemRow[] = [];
+        type changesType = { removedItemIds: string[], itemsToUpdate: CartItemRow[], itemsToAdd: CartItemRow[] }
+        const changes: changesType = { removedItemIds: [], itemsToAdd: [], itemsToUpdate: []};
 
         for (const id of ids) {
             const productId = ID.reconstitute(id);
@@ -145,22 +142,18 @@ export default class CartRepository implements ICartRepository<Prisma.Transactio
             const incomingItem = updatedCart.getItem(productId);
 
             if (existingItem && !incomingItem) {
-                removedItemIds.push(existingItem.getId().toString())
+                changes.removedItemIds.push(existingItem.getId().toString())
             } else if (!existingItem && incomingItem) {
-                itemsToAdd.push(
+                changes.itemsToAdd.push(
                     this.mapper.itemToPersistence(productId, incomingItem)
                 )
             } else if (existingItem && incomingItem && existingItem.getQuantity() !== incomingItem.getQuantity()) {
-                itemsToUpdate.push(
+                changes.itemsToUpdate.push(
                     this.mapper.itemToPersistence(productId, incomingItem)
                 );
             }
         }
 
-        return {
-            removedItemIds,
-            itemsToAdd,
-            itemsToUpdate
-        }
+        return changes;
     }
 }
