@@ -15,6 +15,7 @@ export default class OrderRepository implements IOrderRepository {
                 id: order.getId().toString(),
                 user_id: order.getUserId().toString(),
                 total_cost: order.getTotalCost().toNumber(),
+                status: "pending",
                 order_items: {
                     create: order.getItems().map((item) => ({
                     product_id: item.getProductId().toString(),

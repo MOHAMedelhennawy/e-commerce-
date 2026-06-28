@@ -1,7 +1,9 @@
 import { app } from "./app";
+import config from "./config/env";
 
-const PORT = 4000;
+const PORT = config.PORT;
+const URL = config.URL;
 
 app.listen(PORT, () => {
-    console.log(`app running on http://localhost:${PORT}`);
+    console.log(`app running on ${URL}`);
 })

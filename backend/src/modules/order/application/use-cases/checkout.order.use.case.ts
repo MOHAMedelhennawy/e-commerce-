@@ -22,20 +22,24 @@ export default class CheckoutUseCase {
 
     async execute(dto: OrderInputDTO): Promise<void> {
         const userId = ID.create(dto.userId);
-        const existingCart = await this.cartRepository.getCartWithItems(userId);
 
-        if (!existingCart || existingCart.isEmpty()) {
-            throw new NotFoundError(ERROR.CART.NOT_FOUND);
-        }
-
-        const { orderItems, productIds } = this.mapCartItemsToOrderItems(existingCart);
-        const products = await this.productRepository.findManyByIds(productIds);
-        this.decreaseFromProductsStock(products, existingCart);
-
-        existingCart.clear();
-
-        // Unit of Work
         await this.uow.transaction(async (tx) => {
+            const existingCart = await this.cartRepository.getCartWithItems(userId, tx);
+
+            if (!existingCart || existingCart.isEmpty()) {
+                throw new NotFoundError(ERROR.CART.NOT_FOUND);
+            }
+
+            const { orderItems, productIds } = this.mapCartItemsToOrderItems(existingCart);
+            const products = await this.productRepository.findManyByIds(productIds, tx);
+
+            if (!products) {
+                throw new NotFoundError(ERROR.PRODUCT.NOT_FOUND);
+            }
+
+            this.decreaseFromProductsStock(products, existingCart);
+            existingCart.clear();
+
             await this.orderRepository.add(Order.create(userId, orderItems), tx);
             await this.productRepository.saveMany(products, tx);
             await this.cartRepository.save(existingCart, tx);
@@ -44,7 +48,7 @@ export default class CheckoutUseCase {
 
     private mapCartItemsToOrderItems(cart: Cart) {
         const orderItems: OrderItem[] = [];
-        const productIds: ID[] = []
+        const productIds: ID[] = [];
 
         cart.getItems().forEach(
             (item: CartItem, key: string) => {
@@ -53,12 +57,12 @@ export default class CheckoutUseCase {
                         item.getPrice(),
                         item.getQuantity(),
                         ID.reconstitute(key),
-                    )
-                )
-            
+                    ),
+                );
+
                 productIds.push(ID.reconstitute(key));
-            }
-        )
+            },
+        );
 
         return { orderItems, productIds };
     }
@@ -72,8 +76,8 @@ export default class CheckoutUseCase {
                     throw new NotFoundError(ERROR.CART.NOT_FOUND);
                 }
 
-                product.decreaseStock(existingItem.getQuantity())
-            }
-        )
+                product.decreaseStock(existingItem.getQuantity());
+            },
+        );
     }
 }

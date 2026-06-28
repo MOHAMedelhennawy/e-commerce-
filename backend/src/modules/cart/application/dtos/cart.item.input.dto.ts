@@ -3,4 +3,4 @@ interface CartItemInputDTO {
     product_id: string
 }
 
-export default CartItemInputDTO;
+export type { CartItemInputDTO as default };

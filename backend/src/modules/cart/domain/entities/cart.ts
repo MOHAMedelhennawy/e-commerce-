@@ -53,7 +53,6 @@ export default class Cart extends Auditable {
             this.items.delete(key);
         } else {
             item.decreaseQuantity();
-            console.log(item)
         }
 
         this.touch();

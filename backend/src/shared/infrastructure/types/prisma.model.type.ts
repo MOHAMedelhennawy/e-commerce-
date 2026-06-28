@@ -6,4 +6,4 @@ type TModel<TRow> = {
     delete: (args: any) => Promise<any>;
 }
 
-export default TModel;
+export type { TModel as default };

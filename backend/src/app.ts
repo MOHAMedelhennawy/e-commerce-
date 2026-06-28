@@ -1,6 +1,7 @@
 /// <reference path="./@types/express/index.d.ts" />
 import express from "express";
-import type { Request, Response, NextFunction, Application } from 'express';
+import { prisma } from './infrastructure/database/prisma';
+import type { Application } from "express";
 import globalErrorHandler from "./presentation/middlewares/global.error.handler";
 import ProductRepository from './modules/product/infrastructure/repositories/ProductRepository';
 import ProductPersistencMapper from './modules/product/infrastructure/mappers/product.persistenc.mapper';
@@ -14,7 +15,6 @@ import UserApplicationMapper from "./modules/user/application/mapper/user.mapper
 import RegisterUserController from "./modules/user/presentation/controller/register.controller";
 import RegisterRouter from './modules/user/presentation/routes/register.routes';
 import LoginRouter from './modules/user/presentation/routes/login.routes';
-import { prisma } from './infrastructure/database/prisma';
 import BcryptPasswordHasher from './modules/user/infrastructure/service/bcrypt.password.hasher';
 import LoginUserController from './modules/user/presentation/controller/login.controller';
 import LoginUser from './modules/user/application/services/login.user.service';
@@ -28,23 +28,19 @@ import CartController from "./modules/cart/presentation/controller/cart.controll
 import CartApplicationMapper from "./modules/cart/application/mapper/cart.application.mapper";
 import ProductApplicationMapper from "./modules/product/application/mappers/product.application.mapper";
 import DeleteItemUseCase from "./modules/cart/application/use-cases/delete.item.from.cart.use.case";
+import CheckoutUseCase from "./modules/order/application/use-cases/checkout.order.use.case";
+import OrderRepository from "./modules/order/infrastructure/repository/order.repository";
+import PrismaUnitOfWork from "./infrastructure/imp/unit.of.work";
+import OrderController from "./modules/order/presentation/controller/order.controller";
+import OrderRoutes from "./modules/order/presentation/routes/order.routes";
+import setupSwagger from "./infrastructure/HTTP/swagger";
 
 const app: Application = express();
 
 app.use(express.json());
 app.use(cookieParser());
+setupSwagger(app);
 
-app.use((req: Request, res: Response, next: NextFunction) => {
-	console.log("Incoming request path:", req.url);
-	if (req.url.includes("://")) {
-		return res.status(400).json({
-			error: "Invalid URL Format",
-			code: "INVALID_URL_PATH",
-			message: "URL path contains invalid characters",
-		});
-	}
-	next();
-});
 const jwtService = new JwtService();
 
 // Product
@@ -71,12 +67,19 @@ app.use("/api/v1/login", LoginRouter(loginUserController))
 
 // Cart
 const cartApplicationMapper = new CartApplicationMapper();
-const cartRepository = new CartRepository(prisma.carts, new CartMapper());
+const cartRepository = new CartRepository(prisma, prisma.carts, new CartMapper());
 const addItemUseCase = new AddItemUseCase(cartRepository, productRepository, cartApplicationMapper);
 const deleteItemUseCase = new DeleteItemUseCase(cartRepository, cartApplicationMapper);
 const cartController = new CartController(addItemUseCase, deleteItemUseCase);
-
 app.use("/api/v1/cart", CartRouter(cartController, jwtService));
+
+// Order
+const uow = new PrismaUnitOfWork()
+const orderRepository = new OrderRepository(prisma.orders);
+const checkoutService = new CheckoutUseCase(orderRepository, cartRepository, productRepository, uow);
+const orderController = new OrderController(checkoutService);
+app.use("/api/v1/order", OrderRoutes(orderController, jwtService));
+
 
 app.use(globalErrorHandler);
 

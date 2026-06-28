@@ -4,4 +4,4 @@ interface UserInputDTO {
     password: string,
 }
 
-export default UserInputDTO;
+export type { UserInputDTO as default };

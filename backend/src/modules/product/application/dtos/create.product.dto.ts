@@ -4,4 +4,4 @@ interface CreateProductInputDTO {
     stock: number,
 }
 
-export default CreateProductInputDTO;
+export type { CreateProductInputDTO as default };

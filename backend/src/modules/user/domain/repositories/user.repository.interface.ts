@@ -6,4 +6,4 @@ interface IUserRepository {
     createUser(user: User): Promise<User>;
 }
 
-export default IUserRepository;
+export type { IUserRepository as default };

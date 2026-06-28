@@ -8,4 +8,4 @@ interface ICartMapper extends IPersistencMapper<Cart, CartWithItemsRow> {
     itemToPersistence(productId: ID, item: CartItem): CartItemRow;
 }
 
-export default ICartMapper;
+export type { ICartMapper as default };

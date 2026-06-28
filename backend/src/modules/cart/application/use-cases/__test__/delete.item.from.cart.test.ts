@@ -55,7 +55,7 @@ describe("DeleteItemUseCase", () => {
             expect(mockCartRepository.save).toHaveBeenCalledTimes(1);
             expect(mockCartRepository.save).toHaveBeenCalledWith(cart);
             expect(cart.count()).toEqual(1);
-            expect(Array.from(cart.getItems().values())[0].getQuantity()).toEqual(3);
+            expect(Array.from(cart.getItems().values())[0]!.getQuantity()).toEqual(3);
             expect(result).toEqual(mockDTO);
         });
         test("should throw NotFoundError when user cart not found", async () => {

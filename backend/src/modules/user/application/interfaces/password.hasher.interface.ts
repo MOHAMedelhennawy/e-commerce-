@@ -3,4 +3,4 @@ interface IPasswordHasher {
     verify(password: string, hash: string): Promise<boolean>;
 }
 
-export default IPasswordHasher;
+export type { IPasswordHasher as default };

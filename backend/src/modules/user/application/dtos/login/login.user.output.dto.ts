@@ -1,7 +1,7 @@
-import UserOutputDTO from "../user.output.dto";
+import type UserOutputDTO from "../user.output.dto";
 
 interface LoginUserOutputDTO extends UserOutputDTO {
     token: string
 }
 
-export default LoginUserOutputDTO;
+export type { LoginUserOutputDTO as default };

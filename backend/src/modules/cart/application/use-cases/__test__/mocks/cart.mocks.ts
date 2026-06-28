@@ -10,10 +10,10 @@ import ID from '../../../../../../shared/domain/value-object/Id-object';
 
 export const createMockProduct = (state: { isAvailable: boolean }): jest.Mocked<QuerableProductResult> => {
     return {
-        isAvailable: jest.fn<() => boolean>().mockReturnValue(state.isAvailable),
+        isAvailable: jest.fn<(amount?: number) => boolean>().mockReturnValue(state.isAvailable),
         getPrice: jest.fn<() => Money>().mockReturnValue(Money.create(100)),
-    }
-}
+    };
+};
 
 export const createDTO = () => ({
     user_id: ID.generate().toString(),

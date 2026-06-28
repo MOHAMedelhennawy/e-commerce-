@@ -1,5 +1,7 @@
 import jwt from "jsonwebtoken";
-import config from "../../../../config/env"
+import config from "../../../../config/env";
+import ERROR from "../../../../shared/domain/errors/error.messages";
+import Unauthorized from "../../../../shared/domain/errors/unauthorized.error";
 import type ITokenService from "../../application/interfaces/token.service.interface";
 import type { TPayload } from "../../application/interfaces/token.service.interface";
 
@@ -15,7 +17,10 @@ export default class JwtService implements ITokenService {
     }
 
     verify(token: string): TPayload {
-        const decoded = jwt.verify(token, this.secret) as TPayload;
-        return decoded;
+        try {
+            return jwt.verify(token, this.secret) as TPayload;
+        } catch {
+            throw new Unauthorized(ERROR.AUTH.REQUIRED);
+        }
     }
 }

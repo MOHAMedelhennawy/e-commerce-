@@ -6,4 +6,4 @@ interface ProductResponseDTO {
     createdAt: Date;
 }
 
-export default ProductResponseDTO;
+export type { ProductResponseDTO as default };

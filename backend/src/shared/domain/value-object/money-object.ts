@@ -1,4 +1,3 @@
-import { Decimal } from "@prisma/client/runtime/client";
 import { PRODUCT_LIMITS } from "../constants/domain.constants";
 import { ValidationError } from "../errors/domain.errors";
 import ERROR from "../errors/error.messages";
@@ -8,10 +7,6 @@ export default class Money {
 
     toNumber(): number {
         return this.cents / 100;
-    }
-
-    toDecimal(): Decimal {
-        return new Decimal(this.cents).div(100);
     }
 
     multiply(factor: number): Money {

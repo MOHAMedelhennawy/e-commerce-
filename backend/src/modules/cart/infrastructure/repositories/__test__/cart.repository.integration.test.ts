@@ -7,7 +7,7 @@ import Cart from '../../../domain/entities/cart';
 import Money from '../../../../../shared/domain/value-object/money-object';
 
 const mapper = new CartMapper();
-const repository = new CartRepository(prisma.carts, mapper);
+const repository = new CartRepository(prisma, prisma.carts, mapper);
 
 const TEST_USER_ID = 'c3ffae96-a738-49c3-a97e-e941f4939614';
 const TEST_PRODUCT_ID_1 = '5640c476-5362-4ba6-8004-75624842038e';
@@ -86,7 +86,8 @@ describe('CartRepository', () => {
         });
 
         test('should add new item to existing cart', async () => {
-            const [product_1] = await seedProducts();
+            const products = await seedProducts();
+            const product_1 = products[0]!;
             const user = await seedUser();
             const cart = Cart.create(user.id);
             const userId = ID.reconstitute(user.id);
@@ -108,7 +109,8 @@ describe('CartRepository', () => {
         });
 
         test('should update item quantity in existing cart', async () => {
-            const [product_1] = await seedProducts();
+            const products = await seedProducts();
+            const product_1 = products[0]!;
             const productId = ID.reconstitute(product_1.id);
             const user = await seedUser();
             const cart = Cart.create(user.id);
@@ -134,7 +136,8 @@ describe('CartRepository', () => {
         });
 
         test('should remove item from existing cart', async () => {
-            const [product_1] = await seedProducts();
+            const products = await seedProducts();
+            const product_1 = products[0]!;
             const productId = ID.reconstitute(product_1.id);
             const user = await seedUser();
             const cart = Cart.create(user.id);

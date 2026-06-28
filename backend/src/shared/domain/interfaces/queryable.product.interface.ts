@@ -6,6 +6,6 @@ export interface IQueryableProduct {
 }
 
 export interface QuerableProductResult {
-    getPrice(): Money
-    isAvailable(): boolean
+    getPrice(): Money;
+    isAvailable(amount?: number): boolean;
 }

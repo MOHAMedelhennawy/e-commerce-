@@ -1,8 +1,8 @@
 import type { ErrorRequestHandler, Request, Response } from "express";
-import { AppError } from "../../shared/domain/errors/AppError.ts";
-import handlePrismaError from "../../infrastructure/errors/handle.prisma.errors.ts";
-import handleZodError from "../errors/handle.zod.error.ts";
-import BadRequestError from "../errors/bad.request.error.ts";
+import { AppError } from "../../shared/domain/errors/AppError";
+import handlePrismaError from "../../infrastructure/errors/handle.prisma.errors";
+import handleZodError from "../errors/handle.zod.error";
+import BadRequestError from "../errors/bad.request.error";
 
 function normalizeError(err: unknown): AppError {
     // if AppError return it

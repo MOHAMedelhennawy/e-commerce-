@@ -15,6 +15,18 @@ export default class Order extends Auditable {
         super(id, created_at, updated_at)
     }
 
+    getUserId() {
+        return this.user_id;
+    }
+
+    getTotalCost() {
+        return this.totalCost;
+    }
+
+    getItems() {
+        return this.items;
+    }
+
     static create(userId: ID, items: OrderItem[]): Order {
         let totalCost = Money.reconstitute(0);
 

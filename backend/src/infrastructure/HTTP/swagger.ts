@@ -1,6 +1,9 @@
-import type { Express } from "express";
+import type { Application, Request, Response } from "express";
 import swaggerUi from "swagger-ui-express";
 import logger from "./logger";
+import config from "../../config/env";
+
+const URL = config.URL;
 
 const swaggerSpec = {
     openapi: "3.0.0",
@@ -12,7 +15,7 @@ const swaggerSpec = {
     },
     servers: [
       {
-        url: "http://localhost:8000",
+        url: URL,
         description: "Local development",
       },
     ],
@@ -79,7 +82,7 @@ const swaggerSpec = {
         ProductListResponse: {
           type: "object",
           properties: {
-            success: { type: "boolean", example: true },
+            status: { type: "string", example: "success" },
             data: {
               type: "array",
               items: { $ref: "#/components/schemas/Product" },
@@ -89,14 +92,14 @@ const swaggerSpec = {
         ProductResponse: {
           type: "object",
           properties: {
-            success: { type: "boolean", example: true },
+            status: { type: "string", example: "success" },
             data: { $ref: "#/components/schemas/Product" },
           },
         },
         ProductDeleteResponse: {
           type: "object",
           properties: {
-            success: { type: "boolean", example: true },
+            status: { type: "string", example: "success" },
           },
         },
         AddCartItemInput: {
@@ -135,6 +138,7 @@ const swaggerSpec = {
         CheckoutResponse: {
           type: "object",
           properties: {
+            status: { type: "string", example: "success" },
             message: { type: "string", example: "Order placed successfully" },
           },
         },
@@ -502,9 +506,9 @@ const swaggerSpec = {
     },
 };
 
-const setupSwagger = (app: Express): void => {
+const setupSwagger = (app: Application): void => {
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-  app.get("/api-docs.json", (_req, res) => {
+  app.get("/api-docs.json", (_req: Request, res: Response) => {
     res.setHeader("Content-Type", "application/json");
     res.send(swaggerSpec);
   });

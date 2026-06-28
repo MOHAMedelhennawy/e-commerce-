@@ -1,3 +1,4 @@
+import { Prisma } from "../../../../../generated/prisma/client";
 import Cart from "../../domain/entities/cart";
 import type { CartWithItemsRow } from "../types/cart.with.items.row";
 import type { CartItemRow } from "../types/cart.with.items.row";
@@ -36,7 +37,7 @@ export default class CartMapper implements ICartMapper {
             id: item.getId().toString(),
             product_id: productId.toString(),
             quantity: item.getQuantity(),
-            price: item.getPrice().toDecimal(),
+            price: new Prisma.Decimal(item.getPrice().toNumber()),
         }
     }
 

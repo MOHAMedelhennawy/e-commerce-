@@ -1,4 +1,4 @@
-import ID from "../value-object/Id-object.ts";
+import ID from "../value-object/Id-object";
 
 export default abstract class Entity {
     private id!: ID;

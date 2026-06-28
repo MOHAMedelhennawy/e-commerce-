@@ -1,5 +1,5 @@
-import UserInputDTO from "../user.input.dto";
+import type UserInputDTO from "../user.input.dto";
 
 interface RegisterUserInputDTO extends UserInputDTO{}
 
-export default RegisterUserInputDTO;
+export type { RegisterUserInputDTO as default };

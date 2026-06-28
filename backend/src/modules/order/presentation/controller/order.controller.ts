@@ -12,6 +12,7 @@ export default class OrderController {
         await this.checkoutService.execute({ userId })
 
         res.status(201).json({
+            status: "success",
             message: "Order placed successfully",
         });
     }

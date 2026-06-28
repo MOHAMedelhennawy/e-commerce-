@@ -4,4 +4,4 @@ interface IOrderRepository<TTransaction = unknown> {
     add(order: Order, tx?: TTransaction): Promise<void>
 }
 
-export default IOrderRepository;
+export type { IOrderRepository as default };

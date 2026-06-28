@@ -9,4 +9,4 @@ interface CartItemResponseDTO {
     }[]
 }
 
-export default CartItemResponseDTO;
+export type { CartItemResponseDTO as default };

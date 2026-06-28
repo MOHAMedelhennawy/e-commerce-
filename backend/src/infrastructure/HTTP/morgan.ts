@@ -1,10 +1,10 @@
 import morgan from "morgan";
-import logger from "./logger.js";
+import logger from "./logger";
 
 const morganFormat = ":method :url :status :response-time ms";
 const morganMW = morgan(morganFormat, {
 	stream: {
-		write: (message) => {
+		write: (message: string) => {
 			const logObject = {
 				method: message.split(" ")[0],
 				url: message.split(" ")[1],

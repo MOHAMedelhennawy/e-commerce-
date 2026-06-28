@@ -6,6 +6,7 @@ import type IProductRepository from "../../domain/repositories/product-repositor
 import type ProductResponseDTO from "../dtos/product-response-dto";
 import type UpdateProductInputDTO from "../dtos/update-product-dto";
 import type IApplicationMapper from "../../../../shared/application/interfaces/application.mapper.interface";
+import type CreateProductInputDTO from "../dtos/create.product.dto";
 
 export default class ProductService {
     private model: string;
@@ -29,6 +30,12 @@ export default class ProductService {
             throw new NotFoundError(ERROR.NOT_FOUND(this.model, id));
         }
 
+        return this.mapper.toDTO(product);
+    }
+
+    async createProduct(dto: CreateProductInputDTO): Promise<ProductResponseDTO> {
+        const product = Product.create(dto.title, dto.price, dto.stock);
+        await this.repository.create(product);
         return this.mapper.toDTO(product);
     }
 

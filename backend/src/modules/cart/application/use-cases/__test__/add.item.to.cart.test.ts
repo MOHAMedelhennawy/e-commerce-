@@ -62,6 +62,17 @@ describe("AddItemToCartUseCase.execute", () => {
         await expect(addItemUseCase.execute(dto)).rejects.toThrow(InsufficientStockError);
     });
 
+    test("should throw InsufficientStockError when cart quantity would exceed stock", async () => {
+        const existingCart = Cart.create(dto.user_id);
+        const productId = ID.create(dto.product_id);
+        existingCart.addItem(productId, Money.create(100));
+
+        mockProductRepository.findUnique.mockResolvedValue(createMockProduct({ isAvailable: false }));
+        mockCartRepository.getCartWithItems.mockResolvedValue(existingCart);
+
+        await expect(addItemUseCase.execute(dto)).rejects.toThrow(InsufficientStockError);
+    });
+
     test("should increment quantity when product already exists in cart", async () => {
         const existingCart = Cart.create(dto.user_id);
         const productId = ID.create(dto.product_id);
@@ -73,10 +84,10 @@ describe("AddItemToCartUseCase.execute", () => {
 
         await addItemUseCase.execute(dto);
 
-        const savedCart = mockCartRepository.save.mock.calls[0][0];
+        const savedCart = mockCartRepository.save.mock.calls[0]![0]!;
         const items = Array.from(savedCart.getItems().values());
         expect(items).toHaveLength(1);
-        expect(items[0].getQuantity()).toBe(2);
+        expect(items[0]!.getQuantity()).toBe(2);
     });
 
     test("should propagate error when cart repository fails", async () => {

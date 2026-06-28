@@ -16,12 +16,35 @@ class ProductRepository implements IProductRepository<Prisma.TransactionClient> 
         this.mapper = mapper;
     }
 
-    findManyByIds(ids: ID[]): Promise<Product[]> {
-        throw new Error("Method not implemented.");
+    async findManyByIds(ids: ID[], tx?: Prisma.TransactionClient): Promise<Product[] | undefined> {
+        if (ids.length === 0) return [];
+
+        const productClient = tx?.product ?? this.model;
+        const rows = await productClient.findMany({
+            where: {
+                id: { in: ids.map((id) => id.toString()) },
+            },
+        });
+
+        if (rows.length !== ids.length) return undefined;
+
+        return rows.map(
+            row => this.mapper.toDomain(row)
+        );
     }
 
-    saveMany(products: Product[], tx?: Prisma.TransactionClient): Promise<void> {
-        throw new Error("Method not implemented.");
+    async saveMany(products: Product[], tx?: Prisma.TransactionClient): Promise<void> {
+        const productClient = tx ? tx.product : this.model;
+
+        await Promise.all(products.map(
+            product =>
+                productClient.update({
+                    where: {
+                        id: product.getId().toString(),
+                    },
+                    data: this.mapper.toPersistence(product),
+                })
+        ))
     }
 
     async findUnique(id: ID): Promise<Product | undefined> {

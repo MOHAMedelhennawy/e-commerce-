@@ -5,4 +5,4 @@ interface ItemOjbect {
     price: number,
 }
 
-export default ItemOjbect;
+export type { ItemOjbect as default };

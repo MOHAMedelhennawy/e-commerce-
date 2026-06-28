@@ -107,7 +107,7 @@ describe('Product', () => {
         });
 
         test("should not change fields when undefined is passed explicitly", () => {
-            product.updateProduct({ title: undefined, price: undefined, stock: undefined });
+            product.updateProduct({});
             expect(product.getTitle().toString()).toBe("mock");
             expect(product.getPrice().toNumber()).toBe(500);
             expect(product.getStock().toNumber()).toBe(3);

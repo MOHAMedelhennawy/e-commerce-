@@ -9,4 +9,4 @@ type ProductRow = {
     updatedAt: Date;
 }
 
-export default ProductRow;
+export type { ProductRow as default };

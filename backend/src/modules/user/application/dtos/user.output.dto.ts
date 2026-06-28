@@ -4,4 +4,4 @@ interface UserOutputDTO {
     email: string,
 }
 
-export default UserOutputDTO;
+export type { UserOutputDTO as default };

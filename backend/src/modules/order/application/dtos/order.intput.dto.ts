@@ -2,4 +2,4 @@ interface OrderInputDTO {
     userId: string
 }
 
-export default OrderInputDTO;
+export type { OrderInputDTO as default };

@@ -3,4 +3,4 @@ interface IPersistencMapper<TEntity, TRow> {
     toPersistence(entity: TEntity): TRow;
 }
 
-export default IPersistencMapper;
+export type { IPersistencMapper as default };

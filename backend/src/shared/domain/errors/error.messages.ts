@@ -23,7 +23,8 @@ const ERROR = {
         AMOUNT: {
             INVALID: "amount cannot be negative",
         },
-        OUT_OF_STOCK: "Product out of stock"
+        OUT_OF_STOCK: "Product out of stock",
+        NOT_FOUND: "One or more products in your cart are no longer available.",
     },
     USER: {
         NAME: {

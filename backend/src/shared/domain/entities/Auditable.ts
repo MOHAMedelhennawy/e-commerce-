@@ -1,5 +1,5 @@
-import ID from "../value-object/Id-object.ts";
-import Entity from "./Entity.ts";
+import ID from "../value-object/Id-object";
+import Entity from "./Entity";
 
 export default class Auditable extends Entity{
     private createdAt: Date;
