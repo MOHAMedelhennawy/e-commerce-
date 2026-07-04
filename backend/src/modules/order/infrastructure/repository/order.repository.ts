@@ -18,10 +18,10 @@ export default class OrderRepository implements IOrderRepository {
                 status: "pending",
                 order_items: {
                     create: order.getItems().map((item) => ({
-                    product_id: item.getProductId().toString(),
-                    quantity: item.getQuantity(),
-                    price: item.getPrice().toNumber(),
-                })),
+                        product_id: item.getProductId().toString(),
+                        quantity: item.getQuantity(),
+                        price: item.getPrice().toNumber(),
+                    })),
                 }
             },
         })

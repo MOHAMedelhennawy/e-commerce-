@@ -1,5 +1,4 @@
 import {describe, expect, test} from '@jest/globals';
-import Cart from "../cart";
 import Money from '../../../../../shared/domain/value-object/money-object';
 import { NotFoundError } from '../../../../../shared/domain/errors/domain.errors';
 import { createCart, aProductId, addItem, addExistingItem } from "./cart.test.factory";

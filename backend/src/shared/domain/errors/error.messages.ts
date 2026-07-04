@@ -53,6 +53,9 @@ const ERROR = {
     CART: {
         NOT_FOUND: "Your cart is empty",
         ITEM_NOT_FOUND: "This product is not in your cart",
+    },
+    ORDER: {
+        EMPTY_ITEMS: "An order must contain at least one item",
     }
 }
 
