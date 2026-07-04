@@ -18,7 +18,7 @@ export default class Money {
     }
 
     static create(amount: number): Money {
-        if (amount == null || amount <= PRODUCT_LIMITS.PRICE.MIN) {
+        if (!Number.isInteger(amount) || amount <= PRODUCT_LIMITS.PRICE.MIN) {
             throw new ValidationError(ERROR.PRODUCT.MONEY.INVALID);
         }
 

@@ -2,6 +2,8 @@ import ID from "../../../../shared/domain/value-object/Id-object";
 import Auditable from "../../../../shared/domain/entities/Auditable";
 import OrderItem from "./order.items";
 import Money from "../../../../shared/domain/value-object/money-object"
+import { ValidationError } from "../../../../shared/domain/errors/domain.errors";
+import ERROR from "../../../../shared/domain/errors/error.messages";
 
 export default class Order extends Auditable {
     private constructor(
@@ -28,6 +30,9 @@ export default class Order extends Auditable {
     }
 
     static create(userId: ID, items: OrderItem[]): Order {
+        if (items.length === 0)
+            throw new ValidationError(ERROR.ORDER.EMPTY_ITEMS);
+
         let totalCost = Money.reconstitute(0);
 
         for (let item of items) {
